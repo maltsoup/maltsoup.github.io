@@ -11,6 +11,13 @@ Static build of [AnuraOS](https://github.com/MercuryWorkshop/anuraOS)
 - AnuraOS is licensed under AGPL-3.0; the source is the upstream repository
   above. The configuration changes are in `config.json`.
 
+One service-worker fix is applied in `sw/routes/main.js` (rev 2): its
+catch-all workbox route now matches only same-origin requests. Upstream
+returned `false` from the handler for cross-origin requests, which made the
+whole fetch fail, so cross-origin x86 images (and fonts) could not load.
+The image URLs are on `raw.githubusercontent.com`; `anura-sw.js` and
+`lib/Boot.js` carry a `?v=2` marker so browsers pick up the new worker.
+
 The app is served from a user GitHub Pages site because AnuraOS loads its
 runtime from absolute paths (`/lib`, `/libs`, `/apps`, ...), which a project
 page under a subpath cannot provide.

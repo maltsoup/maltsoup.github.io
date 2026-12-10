@@ -1,5 +1,9 @@
 /* global workbox */
 
+// rev 2 (malt): the catch-all route only matches same-origin requests.
+// Returning false from a workbox handler for a cross-origin request made the
+// whole fetch fail, which blocked cross-origin x86 images (and fonts).
+
 // was a workaround for a firefox quirk where crossOriginIsolated
 // is not reported properly in a service worker, now its just assumed for
 // compatibility with UV
@@ -29,7 +33,7 @@ importScripts(
 	"/sw/routes/dav.js",
 	"/sw/routes/filepicker.js",
 	"/sw/routes/proxy.js",
-	"/sw/routes/main.js",
+	"/sw/routes/main.js?v=2",
 );
 
 (async () => {
