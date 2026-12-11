@@ -1,5 +1,8 @@
 /* global workbox */
 
+// rev 3 (malt): this standalone AnuraOS site is retired. The root redirects
+// to the personal site at https://malt.pepr.org/.
+
 // rev 2 (malt): the catch-all route only matches same-origin requests.
 // Returning false from a workbox handler for a cross-origin request made the
 // whole fetch fail, which blocked cross-origin x86 images (and fonts).
@@ -33,7 +36,7 @@ importScripts(
 	"/sw/routes/dav.js",
 	"/sw/routes/filepicker.js",
 	"/sw/routes/proxy.js",
-	"/sw/routes/main.js?v=2",
+	"/sw/routes/main.js?v=3",
 );
 
 (async () => {

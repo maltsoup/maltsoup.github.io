@@ -1,8 +1,20 @@
 /* global workbox, bootStrapFSReady, idbKeyval, cacheenabled, opfs, filerfs, opfssh, filersh, serveFile, corsheaders */
 
+// This standalone AnuraOS site is retired. Send the root to the personal site
+// even for browsers that still have the old page in Filer's cache.
+workbox.routing.registerRoute(
+	({ url, request }) =>
+		url.origin === self.location.origin &&
+		request.mode === "navigate" &&
+		(url.pathname === "/" || url.pathname === "/index.html"),
+	() => Response.redirect("https://malt.pepr.org/", 302),
+);
+
 workbox.routing.registerRoute(
 	({ url }) =>
 		url.origin === self.location.origin &&
+		url.pathname !== "/" &&
+		url.pathname !== "/index.html" &&
 		!/(\/config\.json|\/MILESTONE|\/COMMIT|\/x86images\/)/.test(url.href),
 	async (event) => {
 		await bootStrapFSReady;
